@@ -1,3 +1,4 @@
+// COMMENT: suggest to learn typescript for typesafety and more
 import React, { useState } from 'react';
 import './App.css';
 import Register from './register';
@@ -12,6 +13,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ text: '', type: '' });
 
+  // COMMENT: suggest to use proper npm packages that already handle validation logic - https://react-hook-form.com/docs
   // Input validation
   const validateForm = () => {
     const newErrors = {};
@@ -65,7 +67,8 @@ function App() {
 
       // Get stored users from localStorage
       const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
-      
+
+      // COMMENT: password should be encrypted so comparison should be between encrypted passwords 
       // Find user with matching credentials
       const user = storedUsers.find(
         u => u.username === formData.username && u.password === formData.password
@@ -118,6 +121,7 @@ setTimeout(() => {
 
   // Switch between login and signup
   const toggleForm = () => {
+      // COMMENT: do you really need this. Ideally, sign up/login is controlled be `isAuthenticated`
     setIsLogin(!isLogin);
     setFormData({ username: '', password: '' });
     setErrors({});
